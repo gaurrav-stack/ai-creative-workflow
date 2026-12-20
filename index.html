@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A simple creator toolkit for planning and drafting social content.">
+<title>AI Creative Workflow</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--line:#273451;--muted:#9aa8c3;--text:#f4f7ff;--accent:#8b7cff;--accent2:#4ed7c5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 85% 0%,#282052 0,transparent 32%),var(--bg);color:var(--text)}
+.wrap{max-width:1050px;margin:auto;padding:42px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.3px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:54px 0 14px;letter-spacing:-1.8px}h1 span{color:var(--accent2)}.intro{max-width:650px;color:var(--muted);font-size:18px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}.panel{background:rgba(20,28,49,.92);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0002}
+label{display:block;font-weight:650;margin:15px 0 7px}select,textarea,input{width:100%;border:1px solid var(--line);border-radius:11px;background:#0d1528;color:var(--text);padding:12px 13px;font:inherit;outline:none}textarea{min-height:145px;resize:vertical}select:focus,textarea:focus{border-color:var(--accent)}
+button{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,var(--accent),#6257d9);color:white;font-weight:750;font:inherit;cursor:pointer;margin-top:15px}button.secondary{background:#26334f;margin-left:8px}button:hover{filter:brightness(1.12)}
+.output{min-height:225px;white-space:pre-wrap;color:#dce5fa;background:#0d1528;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}.hint{color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{margin:12px 0 0}
+footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding-top:25px}h1{margin-top:42px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ AI CREATIVE WORKFLOW</div><div class="pill">Creator toolkit · Free demo</div></header>
+<h1>Turn an idea into<br><span>creative content.</span></h1>
+<p class="intro">A lightweight workspace for creators to draft video titles, captions, music prompts, hashtags and content ideas in one place.</p>
+<section class="layout">
+<div class="panel">
+<h2>Creative workspace</h2>
+<p class="hint">Choose a tool and describe your topic. The demo generates editable starter drafts in your browser.</p>
+<label for="tool">What do you want to create?</label>
+<select id="tool"><option value="title">YouTube title & description</option><option value="caption">Social media caption</option><option value="music">AI music prompt</option><option value="hashtags">Hashtag set</option><option value="ideas">Content ideas</option></select>
+<label for="topic">Your topic or idea</label>
+<textarea id="topic" placeholder="Example: cinematic Nordic folk song with powerful drums and a warrior spirit"></textarea>
+<label for="tone">Style</label>
+<select id="tone"><option>Engaging</option><option>Cinematic</option><option>Professional</option><option>Friendly</option><option>Mysterious</option></select>
+<button id="generate">Generate draft</button>
+</div>
+<div class="panel">
+<h2>Your draft</h2>
+<p class="hint">Review and edit the result before publishing.</p>
+<div id="output" class="output" aria-live="polite">Your generated draft will appear here.</div>
+<div class="actions"><button id="copy">Copy draft</button><button class="secondary" id="clear">Clear</button></div>
+<p id="status" class="hint" role="status"></p>
+</div>
+</section>
+<footer>Built as an open learning project. Drafts are template-based; no external AI service is connected yet.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function makeDraft(topic,tone,tool){
+ const t=topic.trim()||"your creative idea";
+ const styles={Engaging:"Make it engaging and memorable",Cinematic:"Use vivid, cinematic language",Professional:"Keep it clear and polished",Friendly:"Use a warm, friendly voice",Mysterious:"Create a mysterious atmosphere"};
+ const style=styles[tone]||styles.Engaging;
+ switch(tool){
+ case "title":return "TITLE IDEAS\n1. "+t+" | A Powerful New Creation\n2. The Sound and Story of "+t+"\n3. Experience "+t+"\n\nDESCRIPTION\nStep into "+t+". "+style+".\n\nWhat part speaks to you most? Share your thoughts below.\nSubscribe for more original creative work.";
+ case "caption":return t+" ✨\n\n"+style+". Tell us what you think in the comments. If you enjoyed this, like, share and follow for more. ❤️";
+ case "music":return "Create an original track inspired by: "+t+".\nMood: "+tone.toLowerCase()+", emotionally powerful.\nSound: layered organic textures, memorable melody, dynamic percussion and rich atmosphere.\nStructure: atmospheric intro, gradual build, strong chorus, expressive bridge and cinematic outro.\nProduction: polished, balanced, wide stereo image. Original composition; do not imitate a specific artist or song.";
+ case "hashtags":return "#CreativeContent #MusicCreator #AIMusic #ContentCreator #OriginalMusic #CreativeWorkflow #"+t.split(/\s+/).slice(0,2).map(x=>x.replace(/[^a-z0-9]/gi,"")).join("");
+ default:return "CONTENT IDEAS FOR: "+t+"\n\n1. Behind the scenes: show how the idea was created.\n2. Short teaser: share the strongest 10–15 seconds.\n3. Story post: explain the inspiration behind it.\n4. Audience question: ask followers for their favourite moment.\n5. Process breakdown: share tools, stages and lessons learned.\n\nStyle direction: "+style+".";
+ }
+}
+$("generate").addEventListener("click",()=>{$("output").textContent=makeDraft($("topic").value,$("tone").value,$("tool").value);$("status").textContent="Draft created. You can edit it before using.";});
+$("copy").addEventListener("click",async()=>{const value=$("output").textContent;try{await navigator.clipboard.writeText(value);$("status").textContent="Copied to clipboard.";}catch(e){$("status").textContent="Select the draft and copy it manually."; }});
+$("clear").addEventListener("click",()=>{$("output").textContent="Your generated draft will appear here.";$("status").textContent="";});
+</script>
+</body></html>
