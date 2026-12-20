@@ -2,222 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="AI creator studio for reference breakdowns, Facebook viral content planning and video/image prompts.">
-<title>AI Creative Workflow — Creator Studio</title>
+<meta name="description" content="AI creative prompt studio with platform-aware reference analysis and trend research.">
+<title>AI Creative Workflow — Prompt Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#090e1b;--panel:#121b2e;--line:#293954;--muted:#a2b1c9;--text:#f4f7ff;--a:#8d82ff;--b:#48d8c2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#282052 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,sans-serif}
-.wrap{max-width:1200px;margin:auto;padding:28px 20px 65px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-weight:850;letter-spacing:.4px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
-h1{font-size:clamp(34px,5.5vw,57px);line-height:1.04;letter-spacing:-1.8px;margin:42px 0 12px}h1 span{color:var(--b)}.intro{max-width:820px;color:var(--muted);font-size:17px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0}.nav a{color:#e8eaff;text-decoration:none;background:#1b2840;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-size:13px}.nav a:hover{border-color:var(--a)}
-.panel{background:#121b2eed;border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0;margin-top:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-h2{font-size:21px;margin:0 0 5px}h3{font-size:15px;margin:20px 0 7px}.hint,.small{font-size:12px;color:var(--muted)}label{display:block;font-weight:650;margin:13px 0 6px}
-input,select,textarea{width:100%;background:#0b1425;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font:inherit;outline:none}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--a)}
-button,.uploadbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;background:linear-gradient(110deg,var(--a),#6258d9);color:white;font:inherit;font-weight:750;padding:11px 15px;cursor:pointer;margin-top:12px;text-decoration:none}button.secondary,.uploadbtn.secondary{background:#263550}button:hover,.uploadbtn:hover{filter:brightness(1.12)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview{margin-top:12px;min-height:110px;border:1px dashed #3b4c6b;border-radius:12px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);overflow:hidden}.preview video{width:min(100%,480px);max-height:330px;border-radius:8px}.preview img{max-width:180px;max-height:220px;object-fit:contain;border-radius:8px}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1323;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:210px;color:#e4ebfa;font-size:13px;max-height:650px;overflow:auto}
-.notice{background:#29233b;border:1px solid #51456e;border-radius:10px;padding:11px;color:#e5dcff;font-size:12px;margin-top:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.card{background:#0b1425;border:1px solid var(--line);border-radius:13px;padding:14px}.card b{display:block;margin-bottom:5px}.card p{margin:0;color:var(--muted);font-size:12px}.outhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.fileinput{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.uploadbtn{margin:5px 6px 5px 0;min-height:43px}.linkbtn{color:#cfcaff;text-decoration:underline;font-size:13px;margin-right:15px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
-@media(max-width:850px){.grid,.grid3{grid-template-columns:1fr}.row{grid-template-columns:1fr}.wrap{padding:20px 13px}}
-</style></head>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#282052 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,sans-serif}.wrap{max-width:900px;margin:auto;padding:28px 18px 60px}.brand{font-weight:850;letter-spacing:.4px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px;margin-top:12px}h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-1.5px;margin:38px 0 10px}h1 span{color:var(--b)}.intro{color:var(--muted);font-size:16px;max-width:720px}.panel{background:#121b2eed;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0}label{display:block;font-weight:700;margin:14px 0 6px}select,input,textarea{width:100%;background:#0b1425;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}textarea{min-height:92px;resize:vertical}select:focus,input:focus,textarea:focus{border-color:var(--a)}.hint,.small{font-size:12px;color:var(--muted)}button{border:0;border-radius:10px;background:linear-gradient(110deg,var(--a),#6258d9);color:white;font:inherit;font-weight:800;padding:13px 18px;cursor:pointer;margin-top:16px}button:disabled{opacity:.6;cursor:wait}.upload{display:block;border:1px dashed #58678a;border-radius:12px;padding:15px;text-align:center;margin-top:10px;background:#0b1425;cursor:pointer}.upload input{display:none}.preview{margin-top:12px;color:var(--muted);font-size:13px}.preview video,.preview img{max-width:100%;max-height:320px;border-radius:10px;margin-top:8px}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1323;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:180px;margin-top:16px}.notice{background:#29233b;border:1px solid #51456e;border-radius:10px;padding:11px;color:#e5dcff;font-size:12px;margin-top:14px}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#263550}.status{font-size:12px;color:var(--muted);margin-top:10px}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:20px 13px}.panel{padding:16px}}
+</style>
+</head>
 <body><main class="wrap">
-<header class="top"><div class="brand">✦ AI CREATIVE WORKFLOW</div><div class="pill">CREATOR STUDIO · BETA</div></header>
-<h1>Make content people<br><span>want to watch and share.</span></h1>
-<p class="intro">Analyse reference media, plan Facebook Reels, explore current niche trends and generate detailed human-realistic video and image prompts with character consistency.</p>
-<nav class="nav"><a href="#facebook">Facebook Viral Planner</a><a href="#trends">Trend Research</a><a href="#reference">Reference Upload</a><a href="#prompts">Prompt Studio</a></nav>
-
-<section class="panel" id="facebook">
-<h2>1. Facebook Viral Content Planner</h2><p class="hint">Build original content designed for retention, shares, comments and audience relevance. No tool can guarantee virality.</p>
-<div class="grid3">
-<div class="card"><b>🎯 Strong opening</b><p>Start with a visual payoff, surprising moment, question or emotional line. Skip long introductions.</p></div>
-<div class="card"><b>💬 Share-worthy value</b><p>Give viewers a reason to share: emotion, useful information, identity, humour or a story.</p></div>
-<div class="card"><b>✨ Original creation</b><p>Use your own footage, music, character, narration and meaningful creative direction.</p></div>
-</div>
-<div class="row">
-<div><label for="niche">Content niche</label><select id="niche"><option>Viking / Nordic music and mythology</option><option>AI music and virtual artists</option><option>Entertainment and comedy</option><option>Beauty, fashion and transformation</option><option>Fitness and wellness</option><option>Travel and culture</option><option>Education and useful tips</option><option>Sports</option><option>Food and recipes</option><option>Motivation and storytelling</option><option>Small business and products</option><option>Other / custom niche</option></select></div>
-<div><label for="audience">Target audience</label><select id="audience"><option>USA and UK audience</option><option>India audience</option><option>Global English-speaking audience</option><option>Nordic / European audience</option><option>Custom / mixed audience</option></select></div>
-</div>
-<div class="row">
-<div><label for="goal">Main goal</label><select id="goal"><option>Reach and shares</option><option>Followers and community</option><option>Comments and engagement</option><option>Music streams and fans</option><option>Monetization-safe original content</option></select></div>
-<div><label for="fbformat">Content format</label><select id="fbformat"><option>Facebook Reel (vertical 9:16)</option><option>Facebook video (16:9)</option><option>Image post (4:5)</option><option>Carousel / multiple images</option></select></div>
-</div>
-<label for="customNiche">Specific topic / song / product (optional)</label><input id="customNiche" placeholder="Example: new Viking battle song, SASA live performance, Valhalla story">
-<label for="fbstyle">Preferred content style</label><select id="fbstyle"><option>Emotional and cinematic</option><option>Authentic and documentary-like</option><option>Fast-paced and energetic</option><option>Educational story with a hook</option><option>Funny and relatable</option><option>Premium and polished</option></select>
-<button id="makeFB">Create Facebook viral content plan</button>
-<div id="fbOutput" class="output" style="margin-top:12px">Your Facebook content strategy, hook, scene plan, caption, CTA, video prompt and image prompt will appear here.</div>
-<div class="actions"><button id="copyFB" class="secondary">Copy Facebook plan</button></div>
-</section>
-
-<section class="panel" id="trends">
-<h2>2. Latest Trend & Niche Research</h2><p class="hint">Choose a niche and open current trend sources. The buttons run live searches in trend platforms/search engines in a new tab.</p>
-<div class="row">
-<div><label for="trendNiche">Search trends for niche</label><select id="trendNiche"><option>Viking Nordic music</option><option>AI music virtual artists</option><option>Facebook Reels viral formats</option><option>Beauty and fashion</option><option>Fitness and wellness</option><option>Comedy and memes</option><option>Travel and culture</option><option>Education and tutorials</option><option>Sports</option><option>Food content</option><option>Motivation and storytelling</option><option>Custom niche</option></select></div>
-<div><label for="trendCountry">Market / country</label><select id="trendCountry"><option value="US">United States</option><option value="GB">United Kingdom</option><option value="IN">India</option><option value="NO">Norway</option><option value="DE">Germany</option><option value="Worldwide">Worldwide</option></select></div>
-</div>
-<div class="actions"><button id="trendSearch">Search latest trends</button><button id="trendGoogle" class="secondary">Google Trends</button><button id="trendYoutube" class="secondary">YouTube trend search</button><button id="trendTikTok" class="secondary">TikTok Creative Center</button></div>
-<div class="notice"><b>Research snapshot:</b> Meta's 2026 India study highlights beauty/makeup, fashion, lifestyle/fitness, comedy, sports and travel as highly engaged Reels genres. Meta also says original creator-made content is prioritised over low-value reposts. Trends change by audience and country; validate a trend before producing it. <a class="linkbtn" href="https://about.fb.com/news/2026/06/reels-is-shaping-indias-video-first-future-across-gen-z-women-bharat/" target="_blank" rel="noopener">Meta India Reels study</a><a class="linkbtn" href="https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/" target="_blank" rel="noopener">Meta originality guidance</a></div>
-<div id="trendOutput" class="output" style="margin-top:12px">Select a niche and market, then choose Search latest trends. The tool will prepare search queries and a niche-specific research checklist.</div>
-</section>
-
-<section class="panel" id="reference">
-<h2>3. Reference Video & Image Upload</h2><p class="hint">Upload your actual reference files here. The upload buttons are shown separately so you can clearly choose video or images.</p>
-<label for="refType">Reference type</label><select id="refType"><option value="video">Video reference — YouTube / Facebook</option><option value="image">Image reference — direct image URL</option></select>\n<label for="refUrl" id="refUrlLabel">Reference video URL (YouTube / Facebook public video link)</label><input id="refUrl" type="url" placeholder="Paste YouTube or Facebook video / Reel link here">
-<div class="actions"><button id="openRef" class="secondary">Open / preview video link</button></div>
-<div class="row">
-<div class="card"><b>🎬 Upload reference video</b><p>Select MP4, MOV or another supported video file from your computer.</p><input class="fileinput" id="videoFiles" type="file" accept="video/*"><label class="uploadbtn" for="videoFiles">＋ Choose Video File</label><div id="videoName" class="small">No video selected</div></div>
-<div class="card"><b>🖼️ Upload reference images</b><p>Select one or multiple images for character, costume, lighting or scene references.</p><input class="fileinput" id="imageFiles" type="file" accept="image/*" multiple><label class="uploadbtn secondary" for="imageFiles">＋ Choose Image Files</label><div id="imageName" class="small">No images selected</div></div>
-</div>
-<div id="mediaPreview" class="preview">Your selected reference video and images will preview here.</div>
-<div class="notice">Important: selected files are previewed locally in your browser; they are not uploaded to an AI server or automatically analysed yet. Automatic frame-by-frame video, image and audio understanding needs a connected multimodal AI backend. You can add observations below to guide prompt generation.</div>
-<label for="observations">What happens in the reference? (optional scene notes)</label><textarea id="observations" placeholder="Example: opening wide shot, singer turns toward camera, close-up on chorus, audience reaction, warm stage light..."></textarea>
-<label for="audio">Exact dialogue / lyrics / singing timing</label><textarea id="audio" placeholder="Example: 0–3s instrumental intro; 3–7s singer performs the exact line: ..."></textarea>
-</section>
-
-<section class="panel" id="prompts">
-<h2>4. AI Video & Image Prompt Studio</h2><p class="hint">Generate shot-by-shot video prompts and detailed image prompts. Repeat character locks for consistent results across scenes.</p>
+<div class="brand">✦ AI CREATIVE WORKFLOW</div><div class="pill">AUTOMATIC RESEARCH · REFERENCE-BASED PROMPTS</div>
+<h1>One simple workflow.<br><span>Professional AI prompts.</span></h1>
+<p class="intro">Choose your social platform and whether you want a video or image. Add a reference if you have one—or leave it empty and the research engine will find relevant trends, build a strong hook and create the prompt automatically.</p>
+<section class="panel">
 <div class="grid">
-<div>
-<label for="character">Character identity lock</label><textarea id="character" placeholder="Paste your approved character description or master reference details. Face, hair, eyes, nose, lips, body proportions, outfit and what must not change."></textarea>
-<label for="visual">Visual direction</label><select id="visual"><option>Photorealistic cinematic human realism</option><option>Natural documentary realism</option><option>Live concert realism</option><option>Fantasy realism</option><option>Commercial film realism</option></select>
-<label for="lipMode">Lip-sync / mouth movement</label><select id="lipMode"><option value="sing">Singing lip-sync — exact song lyrics</option><option value="dialogue">Dialogue lip-sync — spoken words</option><option value="both">Both — singing and dialogue</option><option value="none">No lip-sync — instrumental / closed mouth</option></select>
-<p class="hint">Choose the performance type. Add exact lyrics or dialogue with timestamps in the field below.</p>
-<label for="duration">Target duration</label><select id="duration"><option>15 seconds</option><option selected>30 seconds</option><option>45 seconds</option><option>60 seconds</option><option>90 seconds</option><option>2 minutes</option></select>
-<label for="ratio">Aspect ratio</label><select id="ratio"><option>9:16 vertical</option><option>16:9 landscape</option><option>4:5 portrait</option><option>1:1 square</option></select>
-<label for="camera">Camera and performance direction</label><textarea id="camera" placeholder="Camera angles, lens feel, movement, facial expression, gestures, dance/singing energy..."></textarea>
-<label for="colour">Colour, lighting and environment</label><textarea id="colour" placeholder="Natural skin tone, realistic light source, colour palette, environment, shadows and background details..."></textarea>
-<label for="lyrics">Lyrics / dialogue (exact words only)</label><textarea id="lyrics" placeholder="Paste exact lines and timestamps. Do not invent lyrics."></textarea>
-<label for="avoid">Negative prompt / avoid</label><input id="avoid" value="plastic skin, AI face, identity drift, face morphing, extra fingers, warped hands, flicker, fake motion, random text, watermark, unnatural lip sync">
+<div class="field"><label for="platform">1. Select social platform</label><select id="platform"><option value="Facebook">Facebook</option><option value="YouTube">YouTube</option><option value="Instagram">Instagram</option><option value="TikTok">TikTok</option></select></div>
+<div class="field"><label for="outputType">2. What do you want to create?</label><select id="outputType"><option value="video">Video prompt</option><option value="image">Image prompt</option></select></div>
 </div>
-<div>
-<div class="outhead"><h3>Generated prompts</h3><select id="promptType" style="max-width:180px"><option value="both">Video + image prompts</option><option value="video">Video prompts only</option><option value="image">Image prompts only</option></select></div>
-<div id="promptOutput" class="output">Your complete prompts will appear here.</div>
-<div class="actions"><button id="generatePrompts">Generate video + image prompts</button><button id="copyPrompts" class="secondary">Copy prompts</button><button id="downloadPrompts" class="secondary">Download TXT</button></div>
-<p id="status" class="small" role="status"></p>
-</div>
-</div>
+<label for="referenceUrl">3. Reference link (optional)</label><input id="referenceUrl" type="url" placeholder="Paste a Facebook video/Reel link">
+<label class="upload" for="referenceFile"><span id="uploadLabel">＋ Upload reference video (optional)</span><input id="referenceFile" type="file" accept="video/*"></label>
+<div id="filePreview" class="preview">No reference file selected. You can also continue without a reference.</div>
+<label for="brief">4. What should the content be about? (optional)</label><textarea id="brief" placeholder="Example: SASA performing a powerful Viking song. Keep her identity exactly the same. Or leave blank for automatic idea research."></textarea>
+<p class="hint">That's it. No extra settings needed. The engine chooses the appropriate format, hook, scene flow, camera direction, retention structure and platform-specific creative details.</p>
+<button id="generate">Research & Create My Prompt</button>
+<div id="status" class="status" role="status"></div>
+<div id="result" class="output">Your final production-ready prompt will appear here.</div>
+<div class="actions"><button id="copy" class="secondary" type="button">Copy Prompt</button></div>
+<div class="notice"><b>Reference note:</b> Uploaded images and sampled video frames can be analysed by the AI backend. Public social links may not expose their full video to automated analysis; upload the reference file when exact visual matching is important. Without a reference, the backend researches current public trend signals before writing the prompt.</div>
 </section>
-<footer>AI Creative Workflow · Creator planning prototype. Trend links open external research sources. Automatic media analysis and in-app live trend feeds require backend/API integration.</footer>
+<footer>AI Creative Workflow · Research and prompt generation require the connected backend and an API key configured securely on the server.</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);let prompts='';
-const open=(url)=>window.open(url,'_blank','noopener,noreferrer');
-function makeFB(){const niche=$('niche').value,topic=$('customNiche').value.trim()||niche,audience=$('audience').value,goal=$('goal').value,format=$('fbformat').value,style=$('fbstyle').value;
-const vertical=format.includes('9:16')?'9:16 vertical mobile-first framing':'compose for '+format;
-const isMusic=/music|nordic|viking|artist/i.test(niche+' '+topic);
-const hook=isMusic?'Open on the strongest emotional/performance moment: a powerful vocal expression, striking instrument/action or cinematic reveal. Put the most compelling visual in the first second.':'Open with the result, surprising visual, bold question or relatable problem. Show the payoff before explaining it.';
-$('fbOutput').textContent=`FACEBOOK ORIGINAL CONTENT PLAN
-NICHE: ${niche}
-TOPIC: ${topic}
-AUDIENCE: ${audience}
-GOAL: ${goal}
-FORMAT: ${format}
-
-1) CONTENT ANGLE
-Create a fresh, original piece with a recognisable point of view. Make the subject immediately clear to a viewer who has never seen the page. Style: ${style}. Avoid copying another creator's exact video, script, music or edit.
-
-2) OPENING HOOK (0–3 SECONDS)
-${hook}
-On-screen opening text: a short curiosity or emotional phrase, readable on a phone. Do not begin with a logo or long introduction.
-
-3) RETENTION FLOW
-0–2s: strongest visual / hook.
-2–6s: reveal the context; keep movement or a clear visual change.
-6–12s: deliver the main moment, story, useful tip or musical payoff.
-12–18s: escalate with a new angle, close-up, reaction or detail.
-Final seconds: satisfying ending plus a natural invitation to comment/share/follow.
-Adjust the number of shots to the actual runtime; remove filler and repeated shots.
-
-4) SHOT PLAN
-Shot A — opening hook: close or medium framing, clear subject, immediate action.
-Shot B — context: wider composition showing the environment and stakes.
-Shot C — hero moment: strongest action / lyric / reveal, precise camera move.
-Shot D — detail / reaction: face, hands, instrument, product or audience response.
-Shot E — payoff: memorable ending that resolves the opening promise.
-For every shot, specify timestamp, lens/framing, camera movement, action, expression, light, transition and audio cue.
-
-5) FACEBOOK CREATIVE REQUIREMENTS
-• Native-feeling, mobile-first composition: ${vertical}.
-• Clear subject and readable first-frame composition.
-• Captions/subtitles for spoken words; keep them accurate and away from interface controls.
-• Strong sound design; make the story understandable even with sound off where possible.
-• Build a reason to share: emotional connection, practical value, identity, humour or a useful discovery.
-• Invite a genuine response; do not use fake engagement bait or misleading claims.
-• Use original footage, original music/voice or meaningful transformation; do not repost near-identical copies.
-
-6) CAPTION
-${topic} — made to be felt, remembered and shared.
-What moment stood out to you? Tell us in the comments. If this connected with you, share it with someone who would enjoy it.
-
-7) IMAGE PROMPT
-Create a ${format} photorealistic social creative about ${topic}. ${style}. One clear focal subject, expressive but natural pose, realistic human anatomy and skin texture, detailed fabric/materials, believable environment, coherent cinematic lighting, natural colour grading, clean composition with safe negative space for optional headline. No fake text, no watermark, no plastic skin, no distorted hands or face.
-
-8) VIDEO GENERATION PROMPT
-Generate an original ${format} Facebook-first video about ${topic} for ${audience}. Style: ${style}. ${hook} Keep the subject visually consistent across every shot. Use natural human movement, believable facial expressions, physically plausible camera motion, realistic light and colour, clean cuts on meaningful actions or audio beats. Give each shot an exact timestamp, camera size/angle, action, expression, background, lighting, transition and audio/dialogue cue. End with a satisfying payoff. Do not invent quotes, lyrics, logos or facts.
-
-9) PUBLISHING TEST
-Create 2–3 genuinely different hooks for the same core idea. Compare average watch time, completion, shares, saves, meaningful comments and follows; do not judge by views alone. Use page insights to decide the next iteration.
-
-NOTE: No prompt can guarantee viral reach. Results depend on originality, audience fit, execution, timing and actual page performance.`;}
-$('makeFB').onclick=makeFB;
-$('copyFB').onclick=async()=>{const t=$('fbOutput').textContent;try{await navigator.clipboard.writeText(t);$('status').textContent='Facebook plan copied.';}catch(e){$('status').textContent='Select and copy the Facebook plan manually.';}};
-function trendQuery(){const niche=$('trendNiche').value,country=$('trendCountry').value,year=new Date().getFullYear();return {niche,country,year,q:niche+' '+country+' viral content trend '+year+' Facebook Reels'};}
-$('trendSearch').onclick=()=>{const t=trendQuery();$('trendOutput').textContent=`TREND RESEARCH: ${t.niche} · ${t.country} · ${t.year}
-
-Search these current signals:
-1. Rising search interest: compare this niche with adjacent topics in Google Trends.
-2. Fresh Facebook Reels formats: look for repeated hooks, edits, story structures and audio patterns from the last 7–30 days.
-3. Audience demand: read recent comments and questions; turn repeated questions into original videos.
-4. Competitor pattern scan: inspect several active creators, note their newest high-engagement posts, topic, opening 2 seconds and share-worthy payoff.
-5. Trend fit score: rate audience relevance, freshness, originality potential, production effort and repeatability before making a video.
-
-Suggested live searches are opening in separate tabs. Confirm dates and engagement on the source pages; don't treat a search result as proof that a trend is viral.`;
-open('https://www.google.com/search?q='+encodeURIComponent(t.q+' latest'));open('https://www.google.com/search?q='+encodeURIComponent('site:facebook.com/reel '+t.niche+' '+t.country+' '+t.year));};
-$('trendGoogle').onclick=()=>{const t=trendQuery();open('https://trends.google.com/trends/explore?geo='+encodeURIComponent(t.country==='Worldwide'?'':t.country)+'&q='+encodeURIComponent(t.niche));};
-$('trendYoutube').onclick=()=>{const t=trendQuery();open('https://www.youtube.com/results?search_query='+encodeURIComponent(t.niche+' trending '+t.country+' '+t.year));};
-$('trendTikTok').onclick=()=>open('https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en');
-function ytId(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||((u.pathname.match(/\\/shorts\\/([^/]+)/)||[])[1]);}catch(e){}return null;}
-$('refType').onchange=()=>{const isImage=$('refType').value==='image';$('refUrlLabel').textContent=isImage?'Reference image URL (direct image link)':'Reference video URL (YouTube / Facebook public video link)';$('refUrl').placeholder=isImage?'Paste direct JPG, PNG or WebP image URL here':'Paste YouTube or Facebook video / Reel link here';$('openRef').textContent=isImage?'Preview reference image':'Open / preview video link';};
-$('openRef').onclick=()=>{const u=$('refUrl').value.trim();if(!u){$('status').textContent='Paste a reference link first.';return;}if($('refType').value==='image'){const im=document.createElement('img');im.src=u;im.alt='Reference image';im.style.cssText='max-width:100%;max-height:520px;object-fit:contain;border-radius:8px';im.onerror=()=>{$('mediaPreview').textContent='Image could not be previewed. Use a direct public image URL (JPG, PNG or WebP).';};$('mediaPreview').replaceChildren(im);return;}const id=ytId(u);if(id){$('mediaPreview').innerHTML='<iframe width="100%" height="280" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="YouTube reference video" allowfullscreen style="border:0;border-radius:8px"></iframe>';return;}try{const host=new URL(u).hostname.toLowerCase();if(host.includes('facebook.com')||host==='fb.watch'||host.endsWith('.fb.watch')){$('mediaPreview').innerHTML='<iframe width="100%" height="360" src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u)+'&show_text=false&width=560" title="Facebook reference video" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen style="border:0;border-radius:8px"></iframe><p class="small">If Facebook blocks the embed (such as a private or restricted Reel), use the original link opened in a new tab.</p>';open(u);return;}}catch(e){}open(u);};
-function previewFiles(){const box=$('mediaPreview');box.innerHTML='';const vf=$('videoFiles').files,ims=$('imageFiles').files;$('videoName').textContent=vf.length?vf[0].name:'No video selected';$('imageName').textContent=ims.length?[...ims].map(x=>x.name).join(', '):'No images selected';if(vf.length){const v=document.createElement('video');v.controls=true;v.src=URL.createObjectURL(vf[0]);box.appendChild(v);} [...ims].forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt=f.name;box.appendChild(im);});if(!vf.length&&!ims.length)box.textContent='Your selected reference video and images will preview here.';}
-$('videoFiles').onchange=previewFiles;$('imageFiles').onchange=previewFiles;
-function generatePrompts(){const v=id=>$(id).value.trim();const dur=v('duration'),ratio=v('ratio'),lipMode=v('lipMode'),char=v('character')||'Use the supplied character reference as the single identity source; do not redesign the person.',obs=v('observations')||'No detailed visual notes supplied. Do not invent unseen reference details.',audio=v('audio')||'No dialogue or lyric timing supplied. Do not invent words; use instrumental sections or natural silent expressions.',lyrics=v('lyrics')||audio,avoid=v('avoid');
-const video=`MASTER VIDEO PROMPT — ${dur} — ${ratio}
-STYLE: ${v('visual')}
-REFERENCE NOTES: ${obs}
-CHARACTER IDENTITY LOCK (repeat in every shot): ${char}
-CAMERA / PERFORMANCE: ${v('camera')||'Use motivated wide, medium and close-up coverage; natural gestures and expressive but believable performance.'}
-COLOUR / LIGHT: ${v('colour')||'Consistent realistic skin tone, coherent light direction, balanced exposure and restrained cinematic colour grade.'}
-
-SHOT-BY-SHOT GENERATION:
-Divide the runtime into timestamped shots. For each shot give exact start/end time, shot size, camera angle, lens perspective, camera movement, subject position, action, facial expression, background, lighting, transition and exact audio cue.
-HOOK (first 1–3 seconds): begin with the most compelling visual action or emotional moment; no slow logo intro.
-BUILD: change framing or action with purpose; every cut must add information, emotion or energy.
-PAYOFF: deliver the promised visual/emotional moment and end cleanly.
-
-AUDIO / LIP-SYNC:
-${lyrics}
-LIP-SYNC MODE: ${lipMode}. Use the supplied original audio as the timing master. ${lipMode==='sing'?'Singing: match every exact lyric, syllable, vowel, consonant, mouth shape, breath and pause.':lipMode==='dialogue'?'Dialogue: match every exact spoken word and phoneme, including natural breaths and pauses.':lipMode==='both'?'Both: switch accurately between timestamped singing and spoken dialogue, matching each phoneme and pause.':'No lip-sync: do not animate speech or singing; keep the mouth naturally relaxed during instrumental sections.'} Never invent, paraphrase or reorder lyrics/dialogue. Align facial emotion and gestures with the audio. Keep mouth movement anatomically believable, subtle and precisely synchronised; avoid delayed lip movement, exaggerated jaw motion or singing during instrumental gaps.
-
-HUMAN REALISM:
-Photorealistic natural skin texture and pores, believable eyes and teeth, realistic hands/fingers, natural hair strands and fabric movement, subtle imperfections, plausible weight and body mechanics. No beauty-filter skin, waxy face, over-smoothing or exaggerated animation. Camera motion and motion blur must feel physically captured.
-
-CONTINUITY:
-Preserve face geometry, eyes, nose, lips, hair, apparent age, body proportions, wardrobe, accessories and makeup across all shots. Keep screen direction, eyeline, background layout, prop placement, lighting direction and colour grade consistent. Use the same master character reference in every generation.
-
-NEGATIVE PROMPT:
-${avoid}; face drift, identity changes, costume changes, flicker, jitter, warped anatomy, duplicated limbs, floating objects, rubber movement, fake crowd, inconsistent shadows, oversaturated skin, text artifacts, watermark.
-
-OUTPUT: Return independent self-contained prompts per shot, each repeating the identity lock and visual style so clips can be generated separately and edited together.`;
-const image=`MASTER IMAGE PROMPT — ${ratio}
-Create a photorealistic, believable human image in ${v('visual')} style. Subject identity reference: ${char}
-Scene context: ${obs}
-Pose / camera direction: ${v('camera')||'Natural confident pose, clear readable silhouette, realistic camera perspective.'}
-Lighting and colour: ${v('colour')||'Natural skin tones, physically plausible key light and shadows, restrained cinematic grade.'}
-Composition: ${ratio}, clear focal subject, intentional background depth, realistic lens perspective, natural anatomy, visible skin texture and fine details, authentic fabric and hair, no artificial beauty filter.
-Continuity: retain the exact same character identity and outfit from the master reference. Do not change facial structure, hair, eyes, nose, lips, body proportions or wardrobe.
-Avoid: ${avoid}; plastic skin, CGI look, over-smoothed face, distorted fingers, asymmetrical eyes, text, logo, watermark.`;
-const type=v('promptType');prompts=type==='video'?video:type==='image'?image:video+'\n\n========================================\n\n'+image;$('promptOutput').textContent=prompts;$('status').textContent='Prompts created. Reference files are not automatically analysed in this prototype.';}
-$('generatePrompts').onclick=generatePrompts;
-$('copyPrompts').onclick=async()=>{if(!prompts){$('status').textContent='Generate prompts first.';return;}try{await navigator.clipboard.writeText(prompts);$('status').textContent='Prompts copied.';}catch(e){$('status').textContent='Select and copy the prompt text manually.';}};
-$('downloadPrompts').onclick=()=>{if(!prompts){$('status').textContent='Generate prompts first.';return;}const a=document.createElement('a'),u=URL.createObjectURL(new Blob([prompts],{type:'text/plain'}));a.href=u;a.download='ai-video-image-prompts.txt';a.click();URL.revokeObjectURL(u);};
+const $=id=>document.getElementById(id);let selectedFile=null,generated='';
+function updatePlatform(){const p=$('platform').value;$('referenceUrl').placeholder='Paste a '+p+' video / post link (optional)';}
+function updateType(){const t=$('outputType').value,isVideo=t==='video';$('referenceFile').accept=isVideo?'video/*':'image/*';$('uploadLabel').textContent=isVideo?'＋ Upload reference video (optional)':'＋ Upload reference image (optional)';$('referenceUrl').placeholder=isVideo?'Paste a '+$('platform').value+' video / Reel link (optional)':'Paste a public image URL (optional)';$('filePreview').textContent='No reference file selected. You can also continue without a reference.';selectedFile=null;$('referenceFile').value='';}
+$('platform').onchange=updatePlatform;$('outputType').onchange=updateType;
+$('referenceFile').onchange=()=>{selectedFile=$('referenceFile').files[0]||null;if(!selectedFile){$('filePreview').textContent='No reference file selected.';return;}const url=URL.createObjectURL(selectedFile);$('filePreview').innerHTML='Selected: '+selectedFile.name;const el=document.createElement($('outputType').value==='video'?'video':'img');el.src=url;if(el.tagName==='VIDEO')el.controls=true;$('filePreview').appendChild(el);};
+function videoFrames(file){return new Promise((resolve,reject)=>{const v=document.createElement('video'),url=URL.createObjectURL(file);v.preload='metadata';v.muted=true;v.src=url;v.onloadedmetadata=async()=>{try{const duration=v.duration,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=720;canvas.height=405;const count=Math.min(8,Math.max(4,Math.ceil(duration/5))),frames=[];for(let i=0;i<count;i++){v.currentTime=Math.min(Math.max(.1,duration*(i+.5)/count),Math.max(.1,duration-.1));await new Promise(r=>v.onseeked=r);const scale=Math.min(canvas.width/v.videoWidth,canvas.height/v.videoHeight);const w=v.videoWidth*scale,h=v.videoHeight*scale;ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(v,(canvas.width-w)/2,(canvas.height-h)/2,w,h);frames.push({timestamp:(v.currentTime).toFixed(2)+'s',data:canvas.toDataURL('image/jpeg',.72)});}URL.revokeObjectURL(url);resolve(frames);}catch(e){URL.revokeObjectURL(url);reject(e);}};v.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read this video file.'));};});}
+async function imageData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});}
+$('generate').onclick=async()=>{const platform=$('platform').value,outputType=$('outputType').value,brief=$('brief').value.trim(),referenceUrl=$('referenceUrl').value.trim(),button=$('generate');button.disabled=true;button.textContent='Researching and creating…';$('status').textContent='Preparing your request…';$('result').textContent='The AI research engine is working. This may take a little time.';try{let reference={};if(selectedFile){if(outputType==='video'){ $('status').textContent='Reading key frames from your reference video…';reference.videoFrames=await videoFrames(selectedFile);}else{reference.image=await imageData(selectedFile);}}const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform,outputType,brief,referenceUrl,reference})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Prompt generation failed.');generated=data.prompt||data.output||'';$('result').textContent=generated||'No prompt was returned.';$('status').textContent=data.researched?'Completed with live trend research.':'Completed using the supplied reference.';}catch(e){$('result').textContent='Backend is not connected yet. '+e.message+'\n\nThis GitHub Pages version cannot run a private AI API by itself. Deploy the project with its serverless backend and add the API key securely on the hosting provider to activate research and prompt generation.';$('status').textContent='AI backend connection required.';}finally{button.disabled=false;button.textContent='Research & Create My Prompt';}};
+$('copy').onclick=async()=>{if(!generated){$('status').textContent='Generate a prompt first.';return;}try{await navigator.clipboard.writeText(generated);$('status').textContent='Prompt copied.';}catch(e){$('status').textContent='Select and copy the prompt manually.';}};
 </script></body></html>
