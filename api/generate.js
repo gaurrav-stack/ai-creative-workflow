@@ -1,18 +1,22 @@
 export const config = { maxDuration: 60 };
 
-const json = (status, body) => new Response(JSON.stringify(body), {
-  status,
-  headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
-});
+function send(res, status, body) {
+  res.status(status).setHeader("Cache-Control", "no-store");
+  return res.status(status).json(body);
+}
 
-export default async function handler(req) {
-  if (req.method !== "POST") return json(405, { error: "Method not allowed." });
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return send(res, 405, { error: "Method not allowed." });
+  }
+
   if (!process.env.OPENAI_API_KEY) {
-    return json(503, { error: "Server AI key is not configured. Add OPENAI_API_KEY in your Vercel project environment variables." });
+    return send(res, 503, { error: "OPENAI_API_KEY is missing. Add it in Vercel → Project Settings → Environment Variables, then redeploy." });
   }
 
   try {
-    const body = await req.json();
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     const platform = String(body.platform || "Facebook").slice(0, 40);
     const outputType = body.outputType === "image" ? "image" : "video";
     const brief = String(body.brief || "").slice(0, 5000);
@@ -32,27 +36,25 @@ export default async function handler(req) {
     };
     const platformGuide = platformSpecs[platform] || platformSpecs.Facebook;
 
-    const system = `You are a senior social-video creative director, visual-reference analyst, platform strategist and prompt engineer. Your task is to produce ONE exceptionally detailed, ready-to-paste generation prompt. Do not ask the user to explain the desired quality. Apply expert-level research and creative judgement automatically.
+    const system = `You are a senior social-video creative director, visual-reference analyst, platform strategist and prompt engineer. Produce ONE exceptionally detailed, ready-to-paste generation prompt.
 
 NON-NEGOTIABLE OUTPUT:
-- The requested output type is ${outputType.toUpperCase()}. If VIDEO, return only a VIDEO GENERATION PROMPT. If IMAGE, return only an IMAGE GENERATION PROMPT. Never output both.
-- Do not return a generic template, checklist, explanation, analysis essay or multiple choices. Return one complete, specific, production-ready prompt.
+- Requested output type is ${outputType.toUpperCase()}. If VIDEO, return only a VIDEO GENERATION PROMPT. If IMAGE, return only an IMAGE GENERATION PROMPT.
+- Do not return a generic template, checklist, explanation essay or multiple choices. Return one complete, specific, production-ready prompt.
 - Make reasonable creative decisions automatically. If the brief is sparse, infer a coherent concept suitable for the selected platform and current audience interests.
-- Never claim guaranteed virality or invent trend statistics. When research is available, use recent signals, distinguish verified observations from creative recommendations, and prefer current primary/credible sources.
-- For reference uploads, closely analyse the supplied image or timestamped video frames: subject placement, framing, shot size, camera angle, perspective, lighting, palette, environment, composition, visible wardrobe, gestures, expression, motion cues and editing rhythm. Preserve the reference's visual grammar while creating an original usable prompt. Do not claim to have heard audio from silent frames.
-- If the user asks for same-to-same, aim for a faithful visual/structural recreation of the supplied reference, not a loose inspiration. Do not invent details hidden from view.
-- For reference URLs, treat the URL as a lead only. If the actual media cannot be accessed, explicitly avoid pretending it was analysed; build the best platform-aware prompt from available public context and mention the limitation briefly.
-- Keep identity locks exact when the user provides them. Do not alter named character features.
-- Include concrete timing/shot breakdown for video, including hook, shot-by-shot action, camera framing/angle/movement, transitions, lighting, environment, continuity, pacing, ending/payoff and negative constraints. Adapt duration and aspect ratio to platform/content rather than choosing arbitrary numbers.
-- For image, specify subject, pose, framing, camera/lens feel, environment, lighting, colour, texture, composition, aspect ratio and negative constraints.
-- Make the prompt detailed enough to paste directly into a capable image/video generation model without further prompt engineering.
-- Use exact lyrics/dialogue only when supplied. Never invent quotes, lyrics or spoken lines.`;
+- Never claim guaranteed virality or invent trend statistics. Use recent research when available.
+- For reference uploads, analyse visible subject placement, framing, camera angle, lighting, palette, environment, composition, wardrobe, gestures, expression, motion cues and editing rhythm. Preserve the reference's visual grammar while creating an original usable prompt.
+- For reference URLs, treat the URL as a lead only. If media cannot be accessed, do not pretend it was analysed.
+- Keep identity locks exact when provided.
+- For video include concrete timing/shot breakdown, hook, action, camera framing/movement, transitions, lighting, continuity, pacing, ending and negative constraints.
+- For image specify subject, pose, framing, camera/lens feel, environment, lighting, colour, texture, composition, aspect ratio and negative constraints.
+- Use exact lyrics/dialogue only when supplied.`;
 
-    let task = `Platform: ${platform}\nPlatform-specific creative direction: ${platformGuide}\nOutput required: ${outputType.toUpperCase()} PROMPT ONLY.\nUser brief: ${brief || "No topic supplied. Research current platform-relevant content opportunities and invent a strong, audience-relevant concept."}\nReference URL: ${referenceUrl || "None"}\nReference upload: ${hasImage ? "One image uploaded for visual analysis." : hasFrames ? "Video uploaded; analyse the timestamped keyframes attached." : "No upload."}\n\n`;
+    let task = `Platform: ${platform}\nPlatform-specific direction: ${platformGuide}\nOutput: ${outputType.toUpperCase()} PROMPT ONLY.\nUser brief: ${brief || "No topic supplied. Research current platform-relevant content opportunities and invent a strong concept."}\nReference URL: ${referenceUrl || "None"}\nReference upload: ${hasImage ? "One image uploaded." : hasFrames ? "Video uploaded; analyse timestamped keyframes." : "No upload."}\n\n`;
     if (!hasReference) {
-      task += `RESEARCH MODE IS REQUIRED. Use web search to investigate current public trend signals relevant to ${platform}, the likely audience and the user's brief. Prefer the last 30 days where possible; inspect multiple independent/current sources and platform/creator guidance. Identify patterns rather than copying a creator: topic demand, visual formats, hooks, pacing, audience questions, share/save motivations and seasonal/cultural context. Reject stale, unverifiable or irrelevant trends. Then choose the strongest original creative angle and weave the research into one final ${outputType} prompt. Build an immediate hook, a clear curiosity/payoff loop and retention progression to the ending. If the user supplied no topic, choose a promising topic based on the research.`;
+      task += `RESEARCH MODE: Use web search to investigate current public trend signals relevant to ${platform} and the brief. Prefer the last 30 days, multiple independent/current sources and platform/creator guidance. Identify patterns, not copied content: topic demand, visual formats, hooks, pacing, audience questions and share/save motivations. Then create one original ${outputType} prompt with an immediate hook and retention progression. If no topic was supplied, choose one based on research.`;
     } else {
-      task += `REFERENCE MODE IS REQUIRED. Prioritize detailed visual analysis and close matching over generic trend ideas. Translate what is actually visible into precise production directions. If a video has multiple frames, infer the likely shot sequence and movement between the provided timestamps, but do not claim access to unseen moments or audio. Use the user's brief as constraints.`;
+      task += "REFERENCE MODE: Prioritize close visual matching over generic trend ideas. Describe only what is actually visible; do not claim access to unseen moments or audio.";
     }
 
     const content = [{ type: "input_text", text: system + "\n\n" + task }];
@@ -79,18 +81,24 @@ NON-NEGOTIABLE OUTPUT:
         max_output_tokens: 6500
       })
     });
-    const data = await response.json();
+
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); } catch { data = { error: { message: raw.slice(0, 500) || "Non-JSON response from AI service." } }; }
     if (!response.ok) {
-      return json(response.status, { error: data.error?.message || "The AI service could not complete the request." });
+      return send(res, response.status, { error: data.error?.message || "AI service request failed." });
     }
+
     const prompt = data.output_text || (data.output || [])
       .flatMap(item => item.content || [])
       .filter(item => item.type === "output_text")
       .map(item => item.text)
       .join("\n");
-    if (!prompt) return json(502, { error: "The AI service returned an empty prompt. Please try again." });
-    return json(200, { prompt, researched: !hasReference });
+
+    if (!prompt) return send(res, 502, { error: "AI service returned an empty prompt. Please try again." });
+    return send(res, 200, { prompt, researched: !hasReference });
   } catch (error) {
-    return json(500, { error: error.message || "Unexpected server error." });
+    console.error("AI Creative Workflow API error:", error);
+    return send(res, 500, { error: error.message || "Unexpected server error." });
   }
 }
